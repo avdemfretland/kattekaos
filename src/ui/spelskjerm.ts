@@ -113,8 +113,7 @@ export function visSpel(rot: HTMLElement, level: Level, val: SpelVal): void {
   teiknGolvVeggOgDor(brettEl, level);
   const damlag = svg('g', { class: 'damlag' });
   const brikkelag = svg('g');
-  const utroplag = svg('g', { class: 'utroplag' });
-  brettEl.append(damlag, brikkelag, utroplag);
+  brettEl.append(damlag, brikkelag);
 
   const malar = lagUhellometer(level);
 
@@ -194,7 +193,7 @@ export function visSpel(rot: HTMLElement, level: Level, val: SpelVal): void {
     if (medLyd) lyd.fres();
   }
 
-  /** Kattane som blir dulta borti, skvett: store auge, skrik, bust pels og utropsteikn. */
+  /** Kattane som blir dulta borti, skvett: store auge, skrik og bust pels. */
   function sjokk(idar: string[], fraHund: boolean): void {
     const kattar = idar.filter((id) => posisjon(id).type !== 'hund');
     if (kattar.length === 0) return;
@@ -203,33 +202,11 @@ export function visSpel(rot: HTMLElement, level: Level, val: SpelVal): void {
       if (!g) continue;
       g.classList.remove('fresar');
       animer(g, 'sjokk', SJOKK_MS);
-      utropsteikn(posisjon(id));
     }
     if (medLyd) {
       lyd.mjau();
       if (fraHund) window.setTimeout(() => lyd.gneldring(), 160);
     }
-  }
-
-  /** Tre gule utropsteikn som spretter ut i ei vifte over hovudet til katten. */
-  function utropsteikn(k: Brikke): void {
-    const gruppe = svg('g', { class: 'utrop' });
-    // Den liggjande katten har hovudet i venstre rute; elles sit hovudet øvst på midten
-    const hovudX = (k.b > k.h ? k.x + 0.5 : k.x + k.b / 2) * C;
-    const hovudY = k.y * C + C * 0.15;
-    const r = C * (k.b === 2 && k.h === 2 ? 0.6 : 0.42);
-    [-40, 0, 40].forEach((v, i) => {
-      const rad = (v * Math.PI) / 180;
-      const x = hovudX + Math.sin(rad) * r;
-      const y = hovudY - Math.cos(rad) * r * 0.55;
-      const teikn = svg('g', { class: 'utropsteikn' });
-      teikn.append(pikselbilete(UTROP, { k: '#15161a', y: '#ffd23a', l: '#fff3a8' }, x, y, ''));
-      teikn.style.setProperty('--vinkel', `${v}deg`);
-      teikn.style.setProperty('--forseinking', `${i * 40}ms`);
-      gruppe.append(teikn);
-    });
-    utroplag.append(gruppe);
-    window.setTimeout(() => gruppe.remove(), ms(SJOKK_MS + 120));
   }
 
   // --- Dra-og-slepp -----------------------------------------------------------
@@ -550,20 +527,6 @@ const RUND_DAM = [
   '..yyyyyyyyyyyy..',
   '...yyyyyyyyyy...',
   '.....yyyyyy.....',
-];
-
-/** Eit lite, gult pikselutropsteikn med svart omriss. */
-const UTROP = [
-  'kkkk',
-  'kllk',
-  'kyyk',
-  'kyyk',
-  'kyyk',
-  'kyyk',
-  '.kk.',
-  'kkkk',
-  'kyyk',
-  'kkkk',
 ];
 
 /** Ei lita støvsky når hunden spring. */

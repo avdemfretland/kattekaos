@@ -246,22 +246,6 @@ input[type='text'], select {
 @keyframes bust { 50% { transform: scale(1.02); } }
 @keyframes halerett { 0% { transform: rotate(0); } 20%, 80% { transform: rotate(-12deg); } 100% { transform: rotate(0); } }
 
-/* Utropsteikna sprett ut, vippar og forsvinn */
-.utroplag { pointer-events: none; }
-.utropsteikn {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: utrop calc(900ms * var(--fart, 1)) steps(9) both;
-  animation-delay: var(--forseinking, 0ms);
-}
-@keyframes utrop {
-  0% { transform: rotate(var(--vinkel)) translateY(40%) scale(0.2); opacity: 0; }
-  15% { transform: rotate(var(--vinkel)) translateY(-25%) scale(1.25); opacity: 1; }
-  30% { transform: rotate(var(--vinkel)) translateY(-10%) scale(1); }
-  45% { transform: rotate(calc(var(--vinkel) + 8deg)) translateY(-14%) scale(1.05); }
-  60% { transform: rotate(calc(var(--vinkel) - 6deg)) translateY(-10%) scale(1); opacity: 1; }
-  100% { transform: rotate(var(--vinkel)) translateY(-30%) scale(0.9); opacity: 0; }
-}
 
 /* Uro: hunden blir meir og meir urolig */
 .hund[data-uro='1'] .hale, .hund[data-uro='2'] .hale { transform-origin: 0% 100%; animation: logr 0.8s steps(2) infinite; }
