@@ -223,6 +223,46 @@ input[type='text'], select {
 }
 @keyframes dirr { 50% { transform: translateY(-1px); } }
 
+/* Sjokk: katten som blir dulta borti, skvett med store auge, skrik og bust pels */
+.katt.sjokk :is(.munn, .bryn, .auge, .auge-opne, .fresemunn) { opacity: 0; }
+.katt.sjokk :is(.sjokk-auge, .sjokk-munn, .bust) { opacity: 1; }
+.katt.sjokk .auge { animation: none; }
+.katt.sjokk .innhald { animation: skvett calc(900ms * var(--fart, 1)) steps(9) both; }
+.katt.sjokk .bust { animation: bust calc(90ms * var(--fart, 1)) steps(2) infinite; }
+.katt-stor.sjokk .bart { animation: dirr calc(90ms * var(--fart, 1)) steps(2) infinite; }
+.katt.sjokk .hale { transform-origin: 0% 100%; animation: halerett calc(900ms * var(--fart, 1)) steps(3) both; }
+@keyframes skvett {
+  0% { transform: translateY(0) scale(1, 1); }
+  10% { transform: translateY(-16%) scale(0.92, 1.12); }
+  20% { transform: translateY(-18%) scale(1.08, 1.06) translateX(-2%); }
+  30% { transform: translateY(-14%) scale(1.08, 1.06) translateX(2%); }
+  40% { transform: translateY(-6%) scale(1.07, 1.05) translateX(-2%); }
+  50% { transform: translateY(0) scale(1.1, 0.92) translateX(2%); }
+  60% { transform: scale(1.06, 1.04) translateX(-1.5%); }
+  70% { transform: scale(1.05, 1.03) translateX(1.5%); }
+  85% { transform: scale(1.03, 1.02) translateX(-1%); }
+  100% { transform: scale(1); }
+}
+@keyframes bust { 50% { transform: scale(1.02); } }
+@keyframes halerett { 0% { transform: rotate(0); } 20%, 80% { transform: rotate(-12deg); } 100% { transform: rotate(0); } }
+
+/* Utropsteikna sprett ut, vippar og forsvinn */
+.utroplag { pointer-events: none; }
+.utropsteikn {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: utrop calc(900ms * var(--fart, 1)) steps(9) both;
+  animation-delay: var(--forseinking, 0ms);
+}
+@keyframes utrop {
+  0% { transform: rotate(var(--vinkel)) translateY(40%) scale(0.2); opacity: 0; }
+  15% { transform: rotate(var(--vinkel)) translateY(-25%) scale(1.25); opacity: 1; }
+  30% { transform: rotate(var(--vinkel)) translateY(-10%) scale(1); }
+  45% { transform: rotate(calc(var(--vinkel) + 8deg)) translateY(-14%) scale(1.05); }
+  60% { transform: rotate(calc(var(--vinkel) - 6deg)) translateY(-10%) scale(1); opacity: 1; }
+  100% { transform: rotate(var(--vinkel)) translateY(-30%) scale(0.9); opacity: 0; }
+}
+
 /* Uro: hunden blir meir og meir urolig */
 .hund[data-uro='1'] .hale, .hund[data-uro='2'] .hale { transform-origin: 0% 100%; animation: logr 0.8s steps(2) infinite; }
 .hund[data-uro='2'] .bein-v { animation: tripp 0.5s steps(1) infinite; }

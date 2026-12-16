@@ -34,6 +34,7 @@ function tone(
 }
 
 let sistFres = 0;
+let sistMjau = 0;
 
 export const lyd = {
   /** Katten fresar: kort sus av filtrert støy. */
@@ -81,5 +82,33 @@ export const lyd = {
     const t = a.currentTime;
     tone(a, [440, 330], t, 0.3, 'sine', 0.18);
     tone(a, [392, 262], t + 0.32, 0.45, 'sine', 0.18);
+  },
+  /** Ein skremd katt: kort, skingrande «mjau!» som stig og fell. */
+  mjau(): void {
+    const a = lydkontekst();
+    if (!a || a.currentTime - sistMjau < 0.3) return;
+    sistMjau = a.currentTime;
+    const t = a.currentTime;
+    const lengd = 0.42;
+    const osc = a.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(620, t);
+    osc.frequency.exponentialRampToValueAtTime(1150, t + 0.12);
+    osc.frequency.exponentialRampToValueAtTime(520, t + lengd);
+    // Eit bandpassfilter som glid frå «m» til «a» til «u» gjev kattelyden
+    const filter = a.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.Q.value = 3;
+    filter.frequency.setValueAtTime(700, t);
+    filter.frequency.exponentialRampToValueAtTime(2200, t + 0.14);
+    filter.frequency.exponentialRampToValueAtTime(900, t + lengd);
+    const g = a.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.22, t + 0.04);
+    g.gain.setValueAtTime(0.22, t + 0.2);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + lengd);
+    osc.connect(filter).connect(g).connect(a.destination);
+    osc.start(t);
+    osc.stop(t + lengd + 0.02);
   },
 };

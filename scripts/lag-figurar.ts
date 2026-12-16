@@ -46,6 +46,11 @@ interface Lag {
   skjult?: boolean;
   /** Teikn omriss rundt laget (standard: ja når laget har former) */
   omriss?: boolean;
+  /**
+   * Bust pels: piggar ut frå omrisset av alle synlege lag over (siluetten), som når
+   * ein katt skvett. `avstand` styrer kor tett piggane står.
+   */
+  bust?: { farge: string; avstand?: number };
 }
 
 // Bayer 4×4 for ordna dithering
@@ -66,10 +71,46 @@ function inni(p: Punkt[], x: number, y: number): boolean {
   return inne;
 }
 
+/** Piggar ut frå siluetten: kvar `avstand`-te kantpiksel får ein pigg på 2–3 pikslar. */
+function bustPiggar(silhuett: boolean[], b: number, h: number, farge: string, avstand: number, px: (string | null)[]): void {
+  const fylt = (x: number, y: number) => x >= 0 && y >= 0 && x < b && y < h && silhuett[y * b + x]!;
+  let n = 0;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < b; x++) {
+      if (!fylt(x, y)) continue;
+      // Retninga ut: summen av vektorane til tomme naboar
+      let nx = 0;
+      let ny = 0;
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          if ((dx || dy) && !fylt(x + dx, y + dy)) {
+            nx += dx;
+            ny += dy;
+          }
+        }
+      }
+      if (nx === 0 && ny === 0) continue;
+      if (n++ % avstand !== 0) continue;
+      const len = Math.hypot(nx, ny);
+      const sx = Math.round(nx / len);
+      const sy = Math.round(ny / len);
+      const lengd = n % 3 === 0 ? 3 : 2;
+      for (let k = 1; k <= lengd; k++) {
+        const qx = x + sx * k;
+        const qy = y + sy * k;
+        if (qx < 0 || qy < 0 || qx >= b || qy >= h || fylt(qx, qy)) break;
+        px[qy * b + qx] = farge;
+      }
+    }
+  }
+}
+
 function lagSvg(b: number, h: number, lag: Lag[], kommentar: string): string {
   const grupper: string[] = [];
+  const silhuett: boolean[] = new Array(b * h).fill(false);
   for (const l of lag) {
     const px: (string | null)[] = new Array(b * h).fill(null);
+    if (l.bust) bustPiggar(silhuett, b, h, l.bust.farge, l.bust.avstand ?? 3, px);
     const omrissFarge: (string | null)[] = new Array(b * h).fill(null);
     for (const f of l.former ?? []) {
       // Midtpunkt og storleik for skugginga
@@ -114,6 +155,8 @@ function lagSvg(b: number, h: number, lag: Lag[], kommentar: string): string {
       }
       px.splice(0, px.length, ...med);
     }
+    // Synlege former blir ein del av siluetten som bust pels veks ut frå
+    if (!l.skjult && l.former?.length) px.forEach((f, i) => f && (silhuett[i] = true));
     for (const s of l.stempel ?? []) {
       s.rader.forEach((rad, dy) => {
         [...rad].forEach((c, dx) => {
@@ -292,6 +335,26 @@ function fres(x: number, y: number, brei: number): Stempel {
   };
 }
 
+/** Store, kvite, runde sjokkauge med bitte små pupillar. `d` er 6, 7 eller 9. */
+function sjokkauge(x: number, y: number, d: 6 | 7 | 9): Stempel {
+  const rader =
+    d === 9
+      ? ['..kkkkk..', '.kwwwwwk.', 'kwwwwwwwk', 'kwwwwwwwk', 'kwwwkwwwk', 'kwwwwwwwk', 'kwwwwwwwk', '.kwwwwwk.', '..kkkkk..']
+      : d === 7
+      ? ['..kkk..', '.kwwwk.', 'kwwwwwk', 'kwwkwwk', 'kwwwwwk', '.kwwwk.', '..kkk..']
+      : ['.kkkk.', 'kwwwwk', 'kwwkwk', 'kwwwwk', 'kwwwwk', '.kkkk.'];
+  return { x, y, rader, fargar: { k: '#15161a', w: KVIT } };
+}
+
+/** Stor, open skrikemunn: tenner øvst, raud munn og rosa tunge. */
+function skrik(x: number, y: number, b: number, h: number): Stempel {
+  const i = b - 2;
+  const rader = ['.' + 'k'.repeat(i) + '.', 'k' + 'w'.repeat(i) + 'k'];
+  for (let r = 0; r < h - 4; r++) rader.push('k' + 'r'.repeat(i) + 'k');
+  rader.push('k' + (i > 2 ? 'r' + 'p'.repeat(i - 2) + 'r' : 'r'.repeat(i)) + 'k', '.' + 'k'.repeat(i) + '.');
+  return { x, y, rader, fargar: { k: '#15161a', w: KVIT, r: RAUDMUNN, p: ROSA } };
+}
+
 // --- Katt som sit (32 × 64) ----------------------------------------------------
 
 const staandeAuge = '#a6d64a';
@@ -333,6 +396,9 @@ const kattStaande = lagSvg(32, 64, [
   },
   { klasse: 'munn', stempel: [{ x: 13, y: 25, rader: ['..kk..', '.k..k.', 'k....k'], fargar: { k: '#15161a' } }] },
   { klasse: 'fresemunn', skjult: true, stempel: [fres(12, 24, 8)] },
+  { klasse: 'sjokk-auge', skjult: true, stempel: [sjokkauge(6, 14, 6), sjokkauge(20, 14, 6)] },
+  { klasse: 'sjokk-munn', skjult: true, stempel: [skrik(12, 23, 8, 7)] },
+  { klasse: 'bust', skjult: true, bust: { farge: '#1d1f24', avstand: 3 } },
 ], 'Katt som sit rak og stirer, 1×2 ruter.');
 
 // --- Katt som ligg (64 × 32) ---------------------------------------------------
@@ -381,6 +447,9 @@ const kattLiggjande = lagSvg(64, 32, [
   },
   { klasse: 'munn', stempel: [{ x: 12, y: 20, rader: ['..kk..', '.k..k.', 'k....k'], fargar: { k: '#15161a' } }] },
   { klasse: 'fresemunn', skjult: true, stempel: [fres(11, 19, 8)] },
+  { klasse: 'sjokk-auge', skjult: true, stempel: [sjokkauge(5, 10, 6), sjokkauge(18, 10, 6)] },
+  { klasse: 'sjokk-munn', skjult: true, stempel: [skrik(11, 19, 8, 6)] },
+  { klasse: 'bust', skjult: true, bust: { farge: '#25272d', avstand: 3 } },
 ], 'Katt som ligg utstrekt, 2×1 ruter.');
 
 // --- Kattunge (32 × 32): blid og søt, i motsetnad til dei sure vaksne kattane ---
@@ -432,6 +501,9 @@ const kattLiten = lagSvg(32, 32, [
     skjult: true,
     stempel: [{ x: 9, y: 22, rader: ['.kk.', 'krrk', '.kk.'], fargar: { k: '#4a4458', r: RAUDMUNN } }],
   },
+  { klasse: 'sjokk-auge', skjult: true, stempel: [sjokkauge(2, 12, 7), sjokkauge(12, 12, 7)] },
+  { klasse: 'sjokk-munn', skjult: true, stempel: [skrik(9, 22, 4, 4)] },
+  { klasse: 'bust', skjult: true, bust: { farge: '#6b6578', avstand: 3 } },
 ], 'Kattunge, 1×1 rute. Kvit, blid og søt.');
 
 // --- Stor katt (64 × 64) -------------------------------------------------------
@@ -492,6 +564,9 @@ const kattStor = lagSvg(64, 64, [
   // Hånleg smil med hoggtenner
   { klasse: 'munn', stempel: [{ x: 28, y: 31, rader: ['........k', 'kk....kk.', '..kkkk...', '..w..w...'], fargar: { k: '#15161a', w: KVIT } }] },
   { klasse: 'fresemunn', skjult: true, stempel: [fres(27, 30, 10)] },
+  { klasse: 'sjokk-auge', skjult: true, stempel: [sjokkauge(14, 14, 9), sjokkauge(41, 14, 9)] },
+  { klasse: 'sjokk-munn', skjult: true, stempel: [skrik(26, 30, 12, 6)] },
+  { klasse: 'bust', skjult: true, bust: { farge: '#121317', avstand: 3 } },
 ], 'Stor, feit skurkekatt, 2×2 ruter.');
 
 // --- Døra (64 × 20), sett ovanfrå: innsida øvst -------------------------------

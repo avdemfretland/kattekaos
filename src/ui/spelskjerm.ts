@@ -30,6 +30,7 @@ const JUBEL_MS = 380;
 const STOV_MS = 110;
 const UHELL_MS = 1600;
 const FRES_MS = 700;
+const SJOKK_MS = 900;
 /** Kor langt forbi hinderet (i ruter) spelaren må dra før det tel som å støyte borti */
 const STOT_TERSKEL = 0.15;
 
@@ -83,6 +84,8 @@ interface Drag {
   forskyving: number;
   /** -1/1 når brikka blir pressa mot eit hinder i den retninga, elles 0 */
   stot: number;
+  /** Katten har alt fresa i dette draget */
+  fresa: boolean;
 }
 
 export function visSpel(rot: HTMLElement, level: Level, val: SpelVal): void {
@@ -110,7 +113,8 @@ export function visSpel(rot: HTMLElement, level: Level, val: SpelVal): void {
   teiknGolvVeggOgDor(brettEl, level);
   const damlag = svg('g', { class: 'damlag' });
   const brikkelag = svg('g');
-  brettEl.append(damlag, brikkelag);
+  const utroplag = svg('g', { class: 'utroplag' });
+  brettEl.append(damlag, brikkelag, utroplag);
 
   const malar = lagUhellometer(level);
 
@@ -173,21 +177,59 @@ export function visSpel(rot: HTMLElement, level: Level, val: SpelVal): void {
 
   // --- Fres -------------------------------------------------------------------
 
-  function fres(idar: string[], fraHund: boolean): void {
-    const kattar = idar.filter((id) => spel.stilling.find((p) => p.id === id)?.type !== 'hund');
+  /** Spel ein CSS-animasjon på brikka på nytt, og ta klassen bort att etterpå. */
+  function animer(g: SVGGElement, klasse: string, varigheit: number): void {
+    g.classList.remove(klasse);
+    void g.getBoundingClientRect(); // start animasjonen på nytt
+    g.classList.add(klasse);
+    window.clearTimeout(Number(g.dataset[klasse] ?? 0));
+    g.dataset[klasse] = String(window.setTimeout(() => g.classList.remove(klasse), ms(varigheit)));
+  }
+
+  /** Katten som blir flytta, fresar misnøgd. */
+  function fres(id: string): void {
+    const g = brikkeEl.get(id);
+    if (!g) return;
+    animer(g, 'fresar', FRES_MS);
+    if (medLyd) lyd.fres();
+  }
+
+  /** Kattane som blir dulta borti, skvett: store auge, skrik, bust pels og utropsteikn. */
+  function sjokk(idar: string[], fraHund: boolean): void {
+    const kattar = idar.filter((id) => posisjon(id).type !== 'hund');
     if (kattar.length === 0) return;
     for (const id of kattar) {
       const g = brikkeEl.get(id);
       if (!g) continue;
       g.classList.remove('fresar');
-      void g.getBoundingClientRect(); // start animasjonen på nytt
-      g.classList.add('fresar');
-      window.setTimeout(() => g.classList.remove('fresar'), ms(FRES_MS));
+      animer(g, 'sjokk', SJOKK_MS);
+      utropsteikn(posisjon(id));
     }
     if (medLyd) {
-      lyd.fres();
-      if (fraHund) window.setTimeout(() => lyd.gneldring(), 120);
+      lyd.mjau();
+      if (fraHund) window.setTimeout(() => lyd.gneldring(), 160);
     }
+  }
+
+  /** Tre gule utropsteikn som spretter ut i ei vifte over hovudet til katten. */
+  function utropsteikn(k: Brikke): void {
+    const gruppe = svg('g', { class: 'utrop' });
+    // Den liggjande katten har hovudet i venstre rute; elles sit hovudet øvst på midten
+    const hovudX = (k.b > k.h ? k.x + 0.5 : k.x + k.b / 2) * C;
+    const hovudY = k.y * C + C * 0.15;
+    const r = C * (k.b === 2 && k.h === 2 ? 0.6 : 0.42);
+    [-40, 0, 40].forEach((v, i) => {
+      const rad = (v * Math.PI) / 180;
+      const x = hovudX + Math.sin(rad) * r;
+      const y = hovudY - Math.cos(rad) * r * 0.55;
+      const teikn = svg('g', { class: 'utropsteikn' });
+      teikn.append(pikselbilete(UTROP, { k: '#15161a', y: '#ffd23a', l: '#fff3a8' }, x, y, ''));
+      teikn.style.setProperty('--vinkel', `${v}deg`);
+      teikn.style.setProperty('--forseinking', `${i * 40}ms`);
+      gruppe.append(teikn);
+    });
+    utroplag.append(gruppe);
+    window.setTimeout(() => gruppe.remove(), ms(SJOKK_MS + 120));
   }
 
   // --- Dra-og-slepp -----------------------------------------------------------
@@ -211,6 +253,7 @@ export function visSpel(rot: HTMLElement, level: Level, val: SpelVal): void {
       rekk: { min: 0, max: 0 },
       forskyving: 0,
       stot: 0,
+      fresa: false,
     };
     try {
       g.setPointerCapture(e.pointerId);
@@ -242,13 +285,19 @@ export function visSpel(rot: HTMLElement, level: Level, val: SpelVal): void {
     const ra = (drag.akse === 'x' ? dx : dy) / drag.rutePx;
     drag.forskyving = klem(ra, drag.rekk);
 
+    // Katten fresar når han blir flytta (éin gong per drag)
+    if (!drag.fresa && Math.abs(drag.forskyving) > 0.05 && posisjon(drag.id).type !== 'hund') {
+      drag.fresa = true;
+      fres(drag.id);
+    }
+
     // Støyter brikka borti noko? Då fresar katten (éin gong per støyt)
     const stot = ra > drag.rekk.max + STOT_TERSKEL ? 1 : ra < drag.rekk.min - STOT_TERSKEL ? -1 : 0;
     if (stot !== 0 && stot !== drag.stot) {
       const retning: Retning =
         drag.akse === 'x' ? (stot > 0 ? 'hogre' : 'venstre') : stot > 0 ? 'ned' : 'opp';
       const steg = stot > 0 ? drag.rekk.max : -drag.rekk.min;
-      fres(naboarIRetning(level.brett, spel.stilling, drag.id, retning, steg), posisjon(drag.id).type === 'hund');
+      sjokk(naboarIRetning(level.brett, spel.stilling, drag.id, retning, steg), posisjon(drag.id).type === 'hund');
     }
     drag.stot = stot;
 
@@ -501,6 +550,20 @@ const RUND_DAM = [
   '..yyyyyyyyyyyy..',
   '...yyyyyyyyyy...',
   '.....yyyyyy.....',
+];
+
+/** Eit lite, gult pikselutropsteikn med svart omriss. */
+const UTROP = [
+  'kkkk',
+  'kllk',
+  'kyyk',
+  'kyyk',
+  'kyyk',
+  'kyyk',
+  '.kk.',
+  'kkkk',
+  'kyyk',
+  'kkkk',
 ];
 
 /** Ei lita støvsky når hunden spring. */
