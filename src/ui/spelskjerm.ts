@@ -189,7 +189,10 @@ export function visSpel(rot: HTMLElement, level: Level, val: SpelVal): void {
   // --- Dra-og-slepp -----------------------------------------------------------
 
   function byrjDrag(e: PointerEvent, id: string, g: SVGGElement): void {
-    if (drag || laast || spel.status !== 'spelar' || !e.isPrimary) return;
+    if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    // Eit drag som framleis heng med same peikar (eller mus) har mista slepp-hendinga: rydd det bort
+    if (drag && (drag.peikar === e.pointerId || e.pointerType === 'mouse')) avbrytDrag();
+    if (drag || laast || spel.status !== 'spelar') return;
     e.preventDefault();
     const boks = brettEl.getBoundingClientRect();
     const vbBreidd = B * C + 2 * (VEGG + LUFT);
@@ -205,11 +208,18 @@ export function visSpel(rot: HTMLElement, level: Level, val: SpelVal): void {
       forskyving: 0,
       stot: 0,
     };
-    g.setPointerCapture(e.pointerId);
+    try {
+      g.setPointerCapture(e.pointerId);
+    } catch {
+      // Ikkje alle nettlesarar kan halde fast peikaren på SVG-element; vindauget fangar hendingane uansett
+    }
     g.classList.add('dreg');
-    g.addEventListener('pointermove', flytt);
-    g.addEventListener('pointerup', slepp);
-    g.addEventListener('pointercancel', avbryt);
+    // Lytt på heile vindauget, så draget held fram og blir avslutta sjølv om peikaren
+    // forlèt brikka eller nettlesaren slepp taket
+    window.addEventListener('pointermove', flytt);
+    window.addEventListener('pointerup', slepp);
+    window.addEventListener('pointercancel', avbryt);
+    window.addEventListener('blur', avbrytDrag);
   }
 
   function posisjon(id: string): Brikke {
@@ -249,11 +259,16 @@ export function visSpel(rot: HTMLElement, level: Level, val: SpelVal): void {
   function avsluttDrag(): Drag | null {
     const d = drag;
     if (!d) return null;
-    d.g.removeEventListener('pointermove', flytt);
-    d.g.removeEventListener('pointerup', slepp);
-    d.g.removeEventListener('pointercancel', avbryt);
+    window.removeEventListener('pointermove', flytt);
+    window.removeEventListener('pointerup', slepp);
+    window.removeEventListener('pointercancel', avbryt);
+    window.removeEventListener('blur', avbrytDrag);
     d.g.classList.remove('dreg');
-    if (d.g.hasPointerCapture(d.peikar)) d.g.releasePointerCapture(d.peikar);
+    try {
+      if (d.g.hasPointerCapture(d.peikar)) d.g.releasePointerCapture(d.peikar);
+    } catch {
+      // peikaren finst ikkje lenger
+    }
     drag = null;
     return d;
   }
@@ -279,7 +294,13 @@ export function visSpel(rot: HTMLElement, level: Level, val: SpelVal): void {
 
   function avbryt(e: PointerEvent): void {
     if (!drag || e.pointerId !== drag.peikar) return;
-    const d = avsluttDrag()!;
+    avbrytDrag();
+  }
+
+  /** Avsluttar draget utan trekk: brikka glir tilbake dit ho stod. */
+  function avbrytDrag(): void {
+    const d = avsluttDrag();
+    if (!d) return;
     const p = posisjon(d.id);
     plasser(d.g, p.x, p.y, ms(SMETT_MS));
   }

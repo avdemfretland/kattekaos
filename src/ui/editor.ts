@@ -34,6 +34,15 @@ const SIDENAMN: Record<DorSide, string> = { top: 'Øvst', bottom: 'Nedst', left:
 const DRAGTERSKEL = 6;
 
 /** Brettet utan felt som ikkje påverkar innhaldet, for å sjå om det er endra sidan lagring. */
+/** Held fast peikaren om nettlesaren kan; vindauget fangar hendingane uansett. */
+function fangPeikar(e: Element, peikar: number): void {
+  try {
+    e.setPointerCapture(peikar);
+  } catch {
+    // ikkje støtta på dette elementet
+  }
+}
+
 function innhald(b: MittBrett | undefined): string {
   if (!b) return '';
   const { endra: _e, ...resten } = b;
@@ -371,7 +380,8 @@ export function visEditor(app: App, start: MittBrett): void {
   }
 
   function byrjBrikkedrag(e: PointerEvent, id: string, g: SVGGElement): void {
-    if (drag || !e.isPrimary) return;
+    if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (drag) return;
     e.preventDefault();
     e.stopPropagation();
     const p = utkast.brikker.find((q) => q.id === id)!;
@@ -386,7 +396,7 @@ export function visEditor(app: App, start: MittBrett): void {
       dy: pt.y - p.y * C,
       flytta: false,
     };
-    g.setPointerCapture(e.pointerId);
+    fangPeikar(g, e.pointerId);
     const flyttBrikke = (ev: PointerEvent) => {
       const d = drag;
       if (!d || d.kjelde !== 'brett' || ev.pointerId !== d.peikar) return;
@@ -405,9 +415,9 @@ export function visEditor(app: App, start: MittBrett): void {
     const slepp = (ev: PointerEvent) => {
       const d = drag;
       if (!d || d.kjelde !== 'brett' || ev.pointerId !== d.peikar) return;
-      g.removeEventListener('pointermove', flyttBrikke);
-      g.removeEventListener('pointerup', slepp);
-      g.removeEventListener('pointercancel', slepp);
+      window.removeEventListener('pointermove', flyttBrikke);
+      window.removeEventListener('pointerup', slepp);
+      window.removeEventListener('pointercancel', slepp);
       drag = null;
       gøymMarkor();
       if (ev.type === 'pointercancel') return teikn();
@@ -428,13 +438,14 @@ export function visEditor(app: App, start: MittBrett): void {
       }
       teikn();
     };
-    g.addEventListener('pointermove', flyttBrikke);
-    g.addEventListener('pointerup', slepp);
-    g.addEventListener('pointercancel', slepp);
+    // På heile vindauget, så draget ikkje heng seg opp om peikaren forlèt brikka
+    window.addEventListener('pointermove', flyttBrikke);
+    window.addEventListener('pointerup', slepp);
+    window.addEventListener('pointercancel', slepp);
   }
 
   function byrjPalettdrag(e: PointerEvent, mal: Brikkemal, knappEl: HTMLButtonElement): void {
-    if (drag || !e.isPrimary || knappEl.disabled) return;
+    if (drag || !e.isPrimary || knappEl.disabled || (e.pointerType === 'mouse' && e.button !== 0)) return;
     e.preventDefault();
     drag = {
       kjelde: 'palett',
@@ -445,7 +456,7 @@ export function visEditor(app: App, start: MittBrett): void {
       flytta: false,
       skugge: null,
     };
-    knappEl.setPointerCapture(e.pointerId);
+    fangPeikar(knappEl, e.pointerId);
 
     const rutePx = () => (brettEl.getBoundingClientRect().width / vbBreidd()) * C;
     const plass = (ev: PointerEvent) => {
@@ -476,9 +487,9 @@ export function visEditor(app: App, start: MittBrett): void {
     const slepp = (ev: PointerEvent) => {
       const d = drag;
       if (!d || d.kjelde !== 'palett' || ev.pointerId !== d.peikar) return;
-      knappEl.removeEventListener('pointermove', flyttSkugge);
-      knappEl.removeEventListener('pointerup', slepp);
-      knappEl.removeEventListener('pointercancel', slepp);
+      window.removeEventListener('pointermove', flyttSkugge);
+      window.removeEventListener('pointerup', slepp);
+      window.removeEventListener('pointercancel', slepp);
       d.skugge?.remove();
       drag = null;
       gøymMarkor();
@@ -492,9 +503,9 @@ export function visEditor(app: App, start: MittBrett): void {
         endre(ny);
       } else visHint('Det er ikkje plass der.');
     };
-    knappEl.addEventListener('pointermove', flyttSkugge);
-    knappEl.addEventListener('pointerup', slepp);
-    knappEl.addEventListener('pointercancel', slepp);
+    window.addEventListener('pointermove', flyttSkugge);
+    window.addEventListener('pointerup', slepp);
+    window.addEventListener('pointercancel', slepp);
   }
 
   // --- Sjekk, prøv, lagre -----------------------------------------------------
