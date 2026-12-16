@@ -31,4 +31,4 @@ npm run lag-appikon     # lagar appikona i public/
 Kvar push til `main` blir testa, bygd og publisert på GitHub Pages
 (`.github/workflows/pages.yml`).
 
-Skrifta er Pixelify Sans (SIL Open Font License).
+Skriftene er VT323 og Pixelify Sans (SIL Open Font License).

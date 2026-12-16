@@ -1,4 +1,5 @@
-import '@fontsource/pixelify-sans/latin-400.css';
+import '@fontsource/vt323/latin-400.css';
+import '@fontsource/pixelify-sans/latin-500.css';
 import '@fontsource/pixelify-sans/latin-700.css';
 import './ui/stil.css';
 import { beOmVarigLagring, opnaLager } from './storage/db';

@@ -63,7 +63,7 @@ button.hovud { background: var(--aksent); border-color: var(--aksent); color: #f
   display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0.75rem;
   padding-top: 1.1rem; /* plass til stjernemerka */
 }
-.uhellometer .etikett { font-weight: 600; font-size: 0.95rem; }
+.uhellometer .etikett { font-weight: 600; font-size: 0.95em; }
 .uhellometer .spor {
   position: relative; height: 1.1rem; border-radius: 0.6rem;
   background: #fff; border: 2px solid var(--vegg);
@@ -81,7 +81,7 @@ button.hovud { background: var(--aksent); border-color: var(--aksent); color: #f
 }
 .uhellometer .merke span {
   position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
-  font-size: 0.75rem; line-height: 1; color: #b5850b; white-space: nowrap; padding-bottom: 2px;
+  font-size: 0.75em; line-height: 1; color: #b5850b; white-space: nowrap; padding-bottom: 2px;
 }
 
 /* Siger- og uhell-skjerm */
@@ -102,7 +102,7 @@ button.hovud { background: var(--aksent); border-color: var(--aksent); color: #f
 
 
 /* Felles */
-button.liten { padding: 0.35em 0.8em; min-height: 36px; font-size: 0.95rem; }
+button.liten { padding: 0.35em 0.8em; min-height: 36px; font-size: 0.95em; }
 button.fare { border-color: #b3311f; color: #b3311f; }
 button.fare.hovud, .dialog button.fare { background: #b3311f; color: #fff; }
 input[type='text'], select {
@@ -130,13 +130,13 @@ input[type='text'], select {
 }
 .profilkort.sist { border-color: var(--aksent); }
 .profilkort .avatar { font-size: 3rem; line-height: 1; }
-.profilkort .namn { font-weight: 600; font-size: 1.1rem; word-break: break-word; }
+.profilkort .namn { font-weight: 600; font-size: 1.1em; word-break: break-word; }
 .profilkort .vel {
   position: absolute; inset: 0; border: none; background: transparent; border-radius: 1rem; min-height: 0;
 }
 .profilkort .vel:hover { background: rgb(217 97 43 / 0.06); }
 .profilkort .endre { position: absolute; bottom: 0.5rem; left: 50%; transform: translateX(-50%); }
-.profilkort.ny { padding-bottom: 1rem; font-size: 1.1rem; font-weight: 600; border-style: dashed; cursor: pointer; }
+.profilkort.ny { padding-bottom: 1rem; font-size: 1.1em; font-weight: 600; border-style: dashed; cursor: pointer; }
 
 .profilskjema { display: flex; flex-direction: column; gap: 0.6rem; text-align: left; max-width: 26rem; margin: 0 auto; }
 .profilskjema label, .profilskjema .etikett { font-weight: 600; margin: 0.5rem 0 0; }
@@ -153,7 +153,7 @@ input[type='text'], select {
   padding-bottom: 1rem; border-bottom: 2px solid var(--flis-b);
 }
 .profiltopp .avatar { font-size: 2.2rem; }
-.profiltopp .statistikk { color: var(--dempa); font-size: 0.9rem; }
+.profiltopp .statistikk { color: var(--dempa); font-size: 0.9em; }
 .haldfram { margin-top: 1rem; }
 .levelknapp { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; min-width: 8.5rem; }
 .levelknapp.loyst { border-color: #4f9d4a; }
@@ -174,10 +174,10 @@ input[type='text'], select {
   display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
   padding: 1.1rem 0.75rem; border-width: 3px; border-radius: 1.2rem; text-align: center;
 }
-.pakkekort .pakkenr { font-size: 0.85rem; color: var(--dempa); text-transform: uppercase; letter-spacing: 0.05em; }
-.pakkekort .pakkenamn { font-size: 1.2rem; font-weight: 700; }
+.pakkekort .pakkenr { font-size: 0.85em; color: var(--dempa); text-transform: uppercase; letter-spacing: 0.05em; }
+.pakkekort .pakkenamn { font-size: 1.2em; font-weight: 700; }
 .pakkekort .pakkestjerner { color: #b5850b; font-weight: 600; }
-.pakkekort .pakkeloyste { font-size: 0.9rem; color: var(--dempa); }
+.pakkekort .pakkeloyste { font-size: 0.9em; color: var(--dempa); }
 .pakkekort.last { background: #f1ebe3; border-style: dashed; cursor: default; }
 .pakkekort.last:hover { background: #f1ebe3; }
 .pakkekort .las { font-size: 1.6rem; }
@@ -188,10 +188,10 @@ input[type='text'], select {
 .levelval .levelliste { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.75rem; }
 .levelknapp { position: relative; padding-top: 1.6rem; }
 .levelnr {
-  position: absolute; top: 0.35rem; left: 0.6rem; font-size: 0.8rem; font-weight: 700; color: var(--dempa);
+  position: absolute; top: 0.35rem; left: 0.6rem; font-size: 0.8em; font-weight: 700; color: var(--dempa);
 }
 .levelnamn { font-weight: 600; }
-.levelbeste { font-size: 0.8rem; color: var(--dempa); }
+.levelbeste { font-size: 0.8em; color: var(--dempa); }
 .meldingsboks .tillegg { font-weight: 700; color: #3c7d37; }
 
 /* --- Brettet og figurane (steg 7) --- */
@@ -265,12 +265,12 @@ input[type='text'], select {
 .editor > header, .minebrett > header { display: flex; align-items: center; gap: 1rem; }
 .editor h1, .minebrett h1 { font-size: 1.3rem; margin: 0; }
 .verktoy { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: end; }
-.verktoy .felt { display: flex; flex-direction: column; gap: 0.2rem; font-weight: 600; font-size: 0.95rem; }
+.verktoy .felt { display: flex; flex-direction: column; gap: 0.2rem; font-weight: 600; font-size: 0.95em; }
 .verktoy .felt select + select { margin-top: 0.25rem; }
 .verktoy .namnefelt { flex: 1 1 12rem; }
 .verktoy input, .verktoy select { font: inherit; font-weight: 400; padding: 0.35em 0.5em; border: 2px solid var(--vegg); border-radius: 0.5rem; background: #fff; min-height: 40px; }
 .palett { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
-.palettbrikke { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 0.4rem 0.6rem; touch-action: none; font-size: 0.85rem; min-width: 5.2rem; }
+.palettbrikke { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 0.4rem 0.6rem; touch-action: none; font-size: 0.85em; min-width: 5.2rem; }
 .palettbrikke svg { image-rendering: pixelated; height: auto; pointer-events: none; }
 .palettbrikke span { pointer-events: none; }
 .palettbrikke[aria-pressed='true'] { background: #ffe6d1; border-color: var(--aksent); box-shadow: 0 0 0 2px var(--aksent); }
@@ -301,7 +301,7 @@ input[type='text'], select {
 .mittbrett { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.4rem 1rem; align-items: center; padding: 0.75rem; background: #fff; border: 2px solid #e4d8c5; border-radius: 0.9rem; }
 .mittbrett .brettbilete { width: 6.5rem; height: auto; grid-row: span 2; image-rendering: pixelated; }
 .mittbrett-tekst { display: flex; flex-direction: column; gap: 0.1rem; }
-.mittbrett-tekst .status { font-weight: 600; font-size: 0.95rem; }
+.mittbrett-tekst .status { font-weight: 600; font-size: 0.95em; }
 .mittbrett-tekst .status.loyst { color: #2f7a2a; }
 .mittbrett-tekst .status.uloysbar { color: #b3311f; }
 .mittbrett-tekst .status.usjekka, .mittbrett-tekst .status.for-stort { color: #8a5a00; }
@@ -317,8 +317,11 @@ input[type='text'], select {
   --kant: #4a3426;
   --kant-lys: #fffaf2;
   --kant-mork: rgb(74 52 38 / 0.22);
-  font-family: 'Pixelify Sans', ui-monospace, monospace;
+  /* VT323 for brødtekst, knappar og tal: tydeleg pikselskrift. Pixelify Sans berre i overskrifter.
+     Rotstorleiken (rem) styrer oppsettet; teksten sjølv er større fordi VT323 er smal og låg. */
+  font-family: 'VT323', ui-monospace, monospace;
   font-size: 18px;
+  font-synthesis: none;
   background-color: var(--bakgrunn);
   /* Svakt pikselmønster i bakgrunnen */
   background-image:
@@ -327,9 +330,10 @@ input[type='text'], select {
   background-size: 12px 12px;
   background-position: 0 0, 6px 6px;
 }
-body { background: transparent; }
+body { background: transparent; font-size: 1.35rem; line-height: 1.15; }
 *, *::before, *::after { border-radius: 0 !important; }
-h1, h2 { font-weight: 700; letter-spacing: 0.02em; text-shadow: 2px 2px 0 rgb(74 52 38 / 0.18); }
+h1, h2 { font-family: 'Pixelify Sans', 'VT323', monospace; font-weight: 500; letter-spacing: 0.02em; }
+strong, b, button, .levelnamn, .pakkenamn, .teljar { font-weight: 400; }
 img.ikon { image-rendering: pixelated; vertical-align: middle; }
 
 /* Pikselramme: kantlinjer utan hjørne gjev dei hakkete pikselhjørna */
@@ -346,7 +350,7 @@ input[type='text'], select {
     inset var(--px) var(--px) 0 0 var(--kant-lys);
 }
 button {
-  font-weight: 700; letter-spacing: 0.02em;
+  font-weight: 400; letter-spacing: 0.02em;
   background: #fff6ea; margin: var(--px);
   transition: transform 60ms steps(1);
 }
@@ -437,6 +441,7 @@ input[type='text']:focus, select:focus { outline: var(--px) dashed var(--aksent)
   animation: skiltinn calc(500ms * var(--fart, 1)) steps(5) both, vipp 1.6s steps(2) calc(500ms * var(--fart, 1)) infinite;
 }
 .uhellskilt h2 {
+  font-family: 'Pixelify Sans', monospace; font-weight: 700;
   margin: 0 0 0.6rem; font-size: clamp(2.6rem, 11vw, 4.8rem); line-height: 0.95; letter-spacing: 0.06em;
   display: flex; flex-direction: column; align-items: center;
   color: #ffe14a;
@@ -447,7 +452,7 @@ input[type='text']:focus, select:focus { outline: var(--px) dashed var(--aksent)
   animation: blink-farge 0.6s steps(1) infinite;
 }
 .uhellskilt h2 span:last-child { animation-delay: 0.3s; }
-.uhellskilt p { margin: 0 0 1rem; font-size: 1.1rem; }
+.uhellskilt p { margin: 0 0 1rem; font-size: 1.1em; }
 .uhellskilt button { --kant: #120a1c; }
 .skiltlys { position: absolute; inset: 9px; pointer-events: none; }
 .skiltlys span {

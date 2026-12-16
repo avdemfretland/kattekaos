@@ -17,7 +17,7 @@ bytast ut, til dømes med teikningar Saga lagar sjølv.
 | `las.svg` | Lås på pakkar som ikkje er opna | `0 0 10 14` |
 | `avatar-*.svg` | Avatarane til profilane (rev, ugle, ekorn, bjorn, hare, frosk, pingvin, skjelpadde) | `0 0 16 16` |
 
-Teksten brukar pikselskrifta Pixelify Sans (SIL Open Font License), installert som `@fontsource/pixelify-sans`.
+Teksten brukar pikselskriftene VT323 (brødtekst, knappar og tal) og Pixelify Sans (overskrifter), begge med SIL Open Font License, installerte som `@fontsource/vt323` og `@fontsource/pixelify-sans`.
 
 Ei rute er 32 × 32 pikslar. Hald figuren innanfor viewBox-en, gjerne med litt luft til kanten.
 Bruk `shape-rendering="crispEdges"` så pikslane blir skarpe.
