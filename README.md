@@ -3,7 +3,7 @@
 Eit skyvepuslespel der tollerhunden må kome seg ut døra før uhellet skjer. Skyv kattane
 unna, éi brikke om gongen. Laga av Jostein og Saga.
 
-**Spel:** https://avdemfretland.github.io/skyvepuslespel/
+**Spel:** https://avdemfretland.github.io/kattekaos/
 
 Spelet kan installerast på iPad, telefon og datamaskin («Legg til på heimskjermen»), og
 verkar utan nett etter første besøk. Profilar og framgang blir lagra lokalt på eininga.

@@ -30,7 +30,7 @@ function serviceWorker(): Plugin {
 }
 
 export default defineConfig({
-  // Relative stiar, så spelet verkar i ei undermappe som https://<brukar>.github.io/skyvepuslespel/
+  // Relative stiar, så spelet verkar i ei undermappe som https://<brukar>.github.io/kattekaos/
   base: './',
   plugins: [serviceWorker()],
 });
