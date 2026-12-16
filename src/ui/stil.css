@@ -542,3 +542,163 @@ input[type='text']:focus, select:focus { outline: var(--px) dashed var(--aksent)
 }
 .uhellskjerm.full { background: #f0d84e; }
 .uhellskjerm.full .flaumdam { display: none; }
+
+/* ==========================================================================
+   Framsida: «KATTEKAOS» i fargerik 90-talsstil
+   ========================================================================== */
+.framside {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  cursor: pointer;
+  background: linear-gradient(#1b1240 0%, #3a1a5e 45%, #8a2f6b 75%, #e0663a 100%);
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Solstrålar som snurrar bak logoen */
+.fs-straalar {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  width: 220vmax;
+  height: 220vmax;
+  margin: -110vmax 0 0 -110vmax;
+  background: repeating-conic-gradient(rgb(255 210 90 / 0.16) 0deg 10deg, transparent 10deg 20deg);
+  animation: straalar 12s steps(36) infinite;
+  pointer-events: none;
+}
+@keyframes straalar { to { transform: rotate(360deg); } }
+
+.fs-stjerner { position: absolute; inset: 0; pointer-events: none; }
+.fs-stjerne {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff;
+  animation: blinkstjerne 1.6s steps(1) infinite;
+}
+.fs-stjerne.stor {
+  width: 3px;
+  height: 3px;
+  box-shadow: 3px 0 #fff, -3px 0 #fff, 0 3px #fff, 0 -3px #fff;
+}
+@keyframes blinkstjerne { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.15; } }
+
+.fs-topp {
+  position: relative;
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 2rem 1rem 0;
+}
+
+/* Logoen: kvar bokstav har harde fargeband, svart omriss og eit 3D-skuggeband */
+.fs-logo {
+  margin: 0;
+  font-family: 'Pixelify Sans', 'VT323', monospace;
+  font-weight: 700;
+  font-size: clamp(3rem, 15vw, 9.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  filter:
+    drop-shadow(3px 0 0 #1a0f2e) drop-shadow(-3px 0 0 #1a0f2e)
+    drop-shadow(0 3px 0 #1a0f2e) drop-shadow(0 -3px 0 #1a0f2e)
+    drop-shadow(0 6px 0 #b8341f) drop-shadow(0 6px 0 #6e1a2c);
+}
+.fs-bokstav {
+  display: inline-block;
+  background: linear-gradient(#fff7c2 0 22%, #ffd23a 22% 52%, #ff9a1f 52% 78%, #f0532c 78% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: bokstavhopp 1.4s steps(4) infinite;
+  animation-delay: calc(var(--i) * 0.1s);
+}
+@keyframes bokstavhopp {
+  0%, 60%, 100% { transform: translateY(0); }
+  20% { transform: translateY(-14%) rotate(-4deg); }
+  40% { transform: translateY(-4%) rotate(3deg); }
+}
+
+.fs-banner {
+  margin: 0;
+  padding: 0.2em 1.1em 0.25em;
+  font-family: 'Pixelify Sans', 'VT323', monospace;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 4.5vw, 2.4rem);
+  color: #fff;
+  background: #2fa36b;
+  transform: rotate(-3deg);
+  box-shadow:
+    0 0 0 var(--px) #1a0f2e,
+    calc(2 * var(--px)) calc(2 * var(--px)) 0 var(--px) #1a0f2e;
+  text-shadow: var(--px) var(--px) 0 #145c3a;
+  animation: bannervipp 2.8s steps(2) infinite;
+}
+@keyframes bannervipp { 50% { transform: rotate(-1deg) scale(1.04); } }
+
+.fs-botn {
+  position: relative;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+}
+.fs-figurar { width: min(94vw, 640px); }
+.fs-scene { display: block; width: 100%; height: auto; overflow: visible; }
+.fs-golv {
+  height: 14px;
+  margin: 0 -6vw;
+  background: repeating-linear-gradient(90deg, #f1e9dc 0 14px, #c9b79a 14px 28px);
+  box-shadow: 0 -3px 0 #4a3426, 0 3px 0 #4a3426;
+}
+
+.fs-start {
+  font-family: 'VT323', monospace;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  color: #1a0f2e;
+  background: #ffd23a;
+  --kant-lys: #fff3a8;
+  --kant-mork: #c98a12;
+  padding: 0.25em 1em;
+  animation: startblink 0.9s steps(1) infinite;
+}
+.fs-start:hover, .fs-start:focus-visible { background: #fff; }
+@keyframes startblink { 50% { background: #1a0f2e; color: #ffd23a; --kant-lys: #3a2a5e; --kant-mork: #0b0618; } }
+
+.fs-rulle {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #1a0f2e;
+  color: #7dff9b;
+  font-family: 'VT323', monospace;
+  font-size: 1.5rem;
+  padding: 0.25em 0;
+  box-shadow: 0 -3px 0 #ff5fa2;
+}
+.fs-rulle span { display: inline-block; animation: rull 40s steps(400) infinite; }
+@keyframes rull { to { transform: translateX(-33.333%); } }
+
+/* Kvit blits når spelaren trykkjer */
+.framside::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.framside.blits::after { animation: blits 260ms steps(3) forwards; }
+@keyframes blits { 50% { opacity: 1; } 100% { opacity: 0.85; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-straalar, .fs-stjerne, .fs-bokstav, .fs-banner, .fs-start, .fs-rulle span { animation: none; }
+}

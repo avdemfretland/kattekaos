@@ -1,4 +1,4 @@
-# Skyvepuslespel – Få hunden ut!
+# Kattekaos – Få hunden ut!
 
 Eit skyvepuslespel der tollerhunden må kome seg ut døra før uhellet skjer. Skyv kattane
 unna, éi brikke om gongen. Laga av Jostein og Saga.

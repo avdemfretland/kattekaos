@@ -5,18 +5,14 @@ import './ui/stil.css';
 import { beOmVarigLagring, opnaLager } from './storage/db';
 import { App } from './ui/app';
 import { el } from './ui/dom';
+import { visFramside } from './ui/framside';
 import { visProfilval } from './ui/profilval';
 
 const rot = document.getElementById('app')!;
 
-async function start(): Promise<void> {
-  try {
-    const lager = await opnaLager();
-    void beOmVarigLagring();
-    await visProfilval(new App(rot, lager));
-  } catch (e) {
-    console.error(e);
-    rot.replaceChildren(
+function visStartfeil(e: unknown): void {
+  console.error(e);
+  rot.replaceChildren(
       el(
         'main',
         { class: 'levelval' },
@@ -24,6 +20,16 @@ async function start(): Promise<void> {
         el('p', {}, 'Nettlesaren gav ikkje tilgang til lagring. Er privat nettlesing slått på? Prøv å opne spelet i eit vanleg vindauge.'),
       ),
     );
+}
+
+async function start(): Promise<void> {
+  try {
+    const lager = await opnaLager();
+    void beOmVarigLagring();
+    const app = new App(rot, lager);
+    visFramside(rot, () => visProfilval(app).catch(visStartfeil));
+  } catch (e) {
+    visStartfeil(e);
   }
 }
 
