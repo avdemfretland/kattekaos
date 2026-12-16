@@ -128,3 +128,37 @@ export function alleTrekk(brett: Brett, stilling: Stilling): Trekk[] {
   }
   return ut;
 }
+
+/**
+ * Brikkene som står rett framfor ei brikke i ei retning, etter at ho har glidd
+ * `steg` ruter. Brukt til å finne kva katt som blir støytt borti (og fresar).
+ * Gjev tom liste når brikka står mot kanten.
+ */
+export function naboarIRetning(
+  brett: Brett,
+  stilling: Stilling,
+  brikkeId: string,
+  retning: Retning,
+  steg = 0,
+): string[] {
+  const nett = lagRutenett(brett, stilling);
+  const i = finnIndeks(stilling, brikkeId);
+  const p = stilling[i]!;
+  const { dx, dy } = RETNINGSVEKTOR[retning];
+  const x0 = p.x + dx * steg;
+  const y0 = p.y + dy * steg;
+  const funne = new Set<number>();
+  const sjekk = (x: number, y: number) => {
+    if (x < 0 || y < 0 || x >= brett.b || y >= brett.h) return;
+    const v = nett[y * brett.b + x]!;
+    if (v !== 0 && v !== i + 1) funne.add(v - 1);
+  };
+  if (dx !== 0) {
+    const x = dx > 0 ? x0 + p.b : x0 - 1;
+    for (let y = y0; y < y0 + p.h; y++) sjekk(x, y);
+  } else {
+    const y = dy > 0 ? y0 + p.h : y0 - 1;
+    for (let x = x0; x < x0 + p.b; x++) sjekk(x, y);
+  }
+  return [...funne].map((j) => stilling[j]!.id);
+}

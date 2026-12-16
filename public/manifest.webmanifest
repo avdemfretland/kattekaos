@@ -1,0 +1,17 @@
+{
+  "name": "Skyvepuslespel – Få hunden ut!",
+  "short_name": "Få hunden ut",
+  "description": "Skyv kattane unna så tollerhunden kjem seg ut døra før uhellet skjer.",
+  "lang": "nn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf6ee",
+  "theme_color": "#d9612b",
+  "icons": [
+    { "src": "ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

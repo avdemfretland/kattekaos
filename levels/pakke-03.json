@@ -1,0 +1,232 @@
+{
+  "id": "p-03",
+  "namn": "Kattmageddon",
+  "level": [
+    {
+      "id": "l-021",
+      "namn": "Labyrinten",
+      "brett": {"b":5,"h":5},
+      "dor": {"side":"right","forskyving":1},
+      "brikker": [
+        {"id":"hund","type":"hund","b":2,"h":2,"x":3,"y":3},
+        {"id":"k1","type":"katt","b":1,"h":2,"x":0,"y":0},
+        {"id":"k2","type":"katt","b":1,"h":2,"x":3,"y":0},
+        {"id":"k3","type":"katt","b":1,"h":2,"x":4,"y":0},
+        {"id":"k4","type":"katt","b":1,"h":1,"x":1,"y":1},
+        {"id":"k5","type":"katt","b":1,"h":1,"x":2,"y":1},
+        {"id":"k6","type":"katt","b":1,"h":2,"x":0,"y":2},
+        {"id":"k7","type":"katt","b":1,"h":2,"x":1,"y":2},
+        {"id":"k8","type":"katt","b":1,"h":1,"x":2,"y":2},
+        {"id":"k9","type":"katt","b":2,"h":1,"x":3,"y":2},
+        {"id":"k10","type":"katt","b":1,"h":2,"x":2,"y":3},
+        {"id":"k11","type":"katt","b":2,"h":1,"x":0,"y":4}
+      ],
+      "minTrekk": 53,
+      "uhellometerKapasitet": null
+    },
+    {
+      "id": "l-022",
+      "namn": "Den store katten",
+      "brett": {"b":5,"h":5},
+      "dor": {"side":"bottom","forskyving":3},
+      "brikker": [
+        {"id":"hund","type":"hund","b":2,"h":2,"x":1,"y":3},
+        {"id":"k1","type":"katt","b":1,"h":1,"x":0,"y":0},
+        {"id":"k2","type":"katt","b":2,"h":1,"x":1,"y":0},
+        {"id":"k3","type":"katt","b":1,"h":2,"x":3,"y":0},
+        {"id":"k4","type":"katt","b":1,"h":1,"x":4,"y":0},
+        {"id":"k5","type":"katt","b":2,"h":2,"x":0,"y":1},
+        {"id":"k6","type":"katt","b":1,"h":2,"x":2,"y":1},
+        {"id":"k7","type":"katt","b":1,"h":1,"x":4,"y":1},
+        {"id":"k8","type":"katt","b":2,"h":1,"x":3,"y":2},
+        {"id":"k9","type":"katt","b":1,"h":2,"x":0,"y":3},
+        {"id":"k10","type":"katt","b":2,"h":1,"x":3,"y":4}
+      ],
+      "minTrekk": 56,
+      "uhellometerKapasitet": null
+    },
+    {
+      "id": "l-023",
+      "namn": "Ingen veg ut?",
+      "brett": {"b":5,"h":5},
+      "dor": {"side":"top","forskyving":3},
+      "brikker": [
+        {"id":"hund","type":"hund","b":2,"h":2,"x":0,"y":0},
+        {"id":"k1","type":"katt","b":1,"h":1,"x":2,"y":0},
+        {"id":"k2","type":"katt","b":2,"h":1,"x":3,"y":0},
+        {"id":"k3","type":"katt","b":2,"h":1,"x":2,"y":1},
+        {"id":"k4","type":"katt","b":1,"h":1,"x":4,"y":1},
+        {"id":"k5","type":"katt","b":2,"h":1,"x":0,"y":2},
+        {"id":"k6","type":"katt","b":2,"h":1,"x":2,"y":2},
+        {"id":"k7","type":"katt","b":1,"h":2,"x":4,"y":2},
+        {"id":"k8","type":"katt","b":1,"h":2,"x":0,"y":3},
+        {"id":"k9","type":"katt","b":2,"h":1,"x":1,"y":3},
+        {"id":"k10","type":"katt","b":2,"h":1,"x":1,"y":4},
+        {"id":"k11","type":"katt","b":1,"h":1,"x":3,"y":4}
+      ],
+      "minTrekk": 60,
+      "uhellometerKapasitet": null
+    },
+    {
+      "id": "l-024",
+      "namn": "Tolmod",
+      "brett": {"b":5,"h":6},
+      "dor": {"side":"right","forskyving":4},
+      "brikker": [
+        {"id":"hund","type":"hund","b":2,"h":2,"x":1,"y":3},
+        {"id":"k1","type":"katt","b":1,"h":2,"x":0,"y":0},
+        {"id":"k2","type":"katt","b":1,"h":2,"x":1,"y":0},
+        {"id":"k3","type":"katt","b":1,"h":2,"x":2,"y":0},
+        {"id":"k4","type":"katt","b":1,"h":2,"x":3,"y":0},
+        {"id":"k5","type":"katt","b":1,"h":1,"x":4,"y":0},
+        {"id":"k6","type":"katt","b":1,"h":2,"x":4,"y":1},
+        {"id":"k7","type":"katt","b":1,"h":2,"x":0,"y":2},
+        {"id":"k8","type":"katt","b":2,"h":1,"x":1,"y":2},
+        {"id":"k9","type":"katt","b":1,"h":1,"x":3,"y":2},
+        {"id":"k10","type":"katt","b":2,"h":1,"x":3,"y":3},
+        {"id":"k11","type":"katt","b":1,"h":2,"x":3,"y":4},
+        {"id":"k12","type":"katt","b":1,"h":2,"x":4,"y":4},
+        {"id":"k13","type":"katt","b":2,"h":1,"x":1,"y":5}
+      ],
+      "minTrekk": 65,
+      "uhellometerKapasitet": null
+    },
+    {
+      "id": "l-025",
+      "namn": "Bitte litt plass",
+      "brett": {"b":5,"h":5},
+      "dor": {"side":"right","forskyving":3},
+      "brikker": [
+        {"id":"hund","type":"hund","b":2,"h":2,"x":3,"y":1},
+        {"id":"k1","type":"katt","b":2,"h":1,"x":0,"y":0},
+        {"id":"k2","type":"katt","b":1,"h":1,"x":2,"y":0},
+        {"id":"k3","type":"katt","b":2,"h":1,"x":3,"y":0},
+        {"id":"k4","type":"katt","b":1,"h":2,"x":0,"y":1},
+        {"id":"k5","type":"katt","b":1,"h":2,"x":1,"y":1},
+        {"id":"k6","type":"katt","b":1,"h":2,"x":2,"y":2},
+        {"id":"k7","type":"katt","b":1,"h":2,"x":0,"y":3},
+        {"id":"k8","type":"katt","b":1,"h":2,"x":1,"y":3},
+        {"id":"k9","type":"katt","b":1,"h":2,"x":3,"y":3},
+        {"id":"k10","type":"katt","b":1,"h":1,"x":4,"y":3},
+        {"id":"k11","type":"katt","b":1,"h":1,"x":4,"y":4}
+      ],
+      "minTrekk": 70,
+      "uhellometerKapasitet": null
+    },
+    {
+      "id": "l-027",
+      "namn": "Hundeliv",
+      "brett": {"b":5,"h":5},
+      "dor": {"side":"top","forskyving":0},
+      "brikker": [
+        {"id":"hund","type":"hund","b":2,"h":2,"x":0,"y":2},
+        {"id":"k1","type":"katt","b":1,"h":2,"x":0,"y":0},
+        {"id":"k2","type":"katt","b":2,"h":1,"x":1,"y":0},
+        {"id":"k3","type":"katt","b":2,"h":1,"x":3,"y":0},
+        {"id":"k4","type":"katt","b":2,"h":1,"x":2,"y":1},
+        {"id":"k5","type":"katt","b":1,"h":1,"x":4,"y":1},
+        {"id":"k6","type":"katt","b":2,"h":1,"x":2,"y":2},
+        {"id":"k7","type":"katt","b":1,"h":1,"x":4,"y":2},
+        {"id":"k8","type":"katt","b":2,"h":1,"x":2,"y":3},
+        {"id":"k9","type":"katt","b":1,"h":1,"x":4,"y":3},
+        {"id":"k10","type":"katt","b":2,"h":1,"x":1,"y":4},
+        {"id":"k11","type":"katt","b":2,"h":1,"x":3,"y":4}
+      ],
+      "minTrekk": 73,
+      "uhellometerKapasitet": null
+    },
+    {
+      "id": "l-026",
+      "namn": "Feit katt i vegen",
+      "brett": {"b":5,"h":6},
+      "dor": {"side":"bottom","forskyving":2},
+      "brikker": [
+        {"id":"hund","type":"hund","b":2,"h":2,"x":2,"y":2},
+        {"id":"k1","type":"katt","b":1,"h":2,"x":0,"y":0},
+        {"id":"k2","type":"katt","b":2,"h":1,"x":1,"y":0},
+        {"id":"k3","type":"katt","b":2,"h":1,"x":1,"y":1},
+        {"id":"k4","type":"katt","b":1,"h":1,"x":3,"y":1},
+        {"id":"k5","type":"katt","b":1,"h":1,"x":4,"y":1},
+        {"id":"k6","type":"katt","b":1,"h":2,"x":0,"y":2},
+        {"id":"k7","type":"katt","b":1,"h":2,"x":1,"y":2},
+        {"id":"k8","type":"katt","b":1,"h":2,"x":4,"y":2},
+        {"id":"k9","type":"katt","b":2,"h":1,"x":0,"y":4},
+        {"id":"k10","type":"katt","b":1,"h":2,"x":2,"y":4},
+        {"id":"k11","type":"katt","b":2,"h":2,"x":3,"y":4},
+        {"id":"k12","type":"katt","b":2,"h":1,"x":0,"y":5}
+      ],
+      "minTrekk": 75,
+      "uhellometerKapasitet": null
+    },
+    {
+      "id": "l-028",
+      "namn": "Katteborga",
+      "brett": {"b":5,"h":6},
+      "dor": {"side":"right","forskyving":1},
+      "brikker": [
+        {"id":"hund","type":"hund","b":2,"h":2,"x":0,"y":0},
+        {"id":"k1","type":"katt","b":1,"h":2,"x":2,"y":0},
+        {"id":"k2","type":"katt","b":2,"h":1,"x":3,"y":0},
+        {"id":"k3","type":"katt","b":1,"h":2,"x":3,"y":1},
+        {"id":"k4","type":"katt","b":1,"h":2,"x":4,"y":1},
+        {"id":"k5","type":"katt","b":1,"h":2,"x":0,"y":2},
+        {"id":"k6","type":"katt","b":1,"h":2,"x":1,"y":2},
+        {"id":"k7","type":"katt","b":1,"h":2,"x":2,"y":2},
+        {"id":"k8","type":"katt","b":1,"h":2,"x":4,"y":3},
+        {"id":"k9","type":"katt","b":1,"h":1,"x":0,"y":4},
+        {"id":"k10","type":"katt","b":2,"h":1,"x":1,"y":4},
+        {"id":"k11","type":"katt","b":1,"h":2,"x":3,"y":4},
+        {"id":"k12","type":"katt","b":2,"h":1,"x":0,"y":5},
+        {"id":"k13","type":"katt","b":1,"h":1,"x":2,"y":5}
+      ],
+      "minTrekk": 85,
+      "uhellometerKapasitet": null
+    },
+    {
+      "id": "l-029",
+      "namn": "Siste sjanse",
+      "brett": {"b":5,"h":5},
+      "dor": {"side":"left","forskyving":0},
+      "brikker": [
+        {"id":"hund","type":"hund","b":2,"h":2,"x":3,"y":2},
+        {"id":"k1","type":"katt","b":2,"h":1,"x":0,"y":0},
+        {"id":"k2","type":"katt","b":1,"h":1,"x":2,"y":0},
+        {"id":"k3","type":"katt","b":2,"h":1,"x":3,"y":0},
+        {"id":"k4","type":"katt","b":1,"h":2,"x":0,"y":1},
+        {"id":"k5","type":"katt","b":1,"h":1,"x":2,"y":1},
+        {"id":"k6","type":"katt","b":2,"h":1,"x":3,"y":1},
+        {"id":"k7","type":"katt","b":1,"h":2,"x":2,"y":2},
+        {"id":"k8","type":"katt","b":2,"h":1,"x":0,"y":3},
+        {"id":"k9","type":"katt","b":2,"h":1,"x":0,"y":4},
+        {"id":"k10","type":"katt","b":1,"h":1,"x":2,"y":4},
+        {"id":"k11","type":"katt","b":2,"h":1,"x":3,"y":4}
+      ],
+      "minTrekk": 95,
+      "uhellometerKapasitet": null
+    },
+    {
+      "id": "l-030",
+      "namn": "Meisterprøva",
+      "brett": {"b":5,"h":6},
+      "dor": {"side":"right","forskyving":4},
+      "brikker": [
+        {"id":"hund","type":"hund","b":2,"h":2,"x":1,"y":0},
+        {"id":"k1","type":"katt","b":1,"h":2,"x":0,"y":0},
+        {"id":"k2","type":"katt","b":2,"h":1,"x":3,"y":1},
+        {"id":"k3","type":"katt","b":1,"h":2,"x":0,"y":2},
+        {"id":"k4","type":"katt","b":2,"h":1,"x":1,"y":2},
+        {"id":"k5","type":"katt","b":1,"h":2,"x":3,"y":2},
+        {"id":"k6","type":"katt","b":1,"h":2,"x":4,"y":2},
+        {"id":"k7","type":"katt","b":1,"h":2,"x":1,"y":3},
+        {"id":"k8","type":"katt","b":1,"h":2,"x":2,"y":3},
+        {"id":"k9","type":"katt","b":1,"h":2,"x":0,"y":4},
+        {"id":"k10","type":"katt","b":1,"h":2,"x":3,"y":4},
+        {"id":"k11","type":"katt","b":1,"h":1,"x":4,"y":4},
+        {"id":"k12","type":"katt","b":2,"h":1,"x":1,"y":5},
+        {"id":"k13","type":"katt","b":1,"h":1,"x":4,"y":5}
+      ],
+      "minTrekk": 110,
+      "uhellometerKapasitet": null
+    }
+  ]
+}

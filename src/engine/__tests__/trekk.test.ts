@@ -4,6 +4,7 @@ import {
   erGyldigTrekk,
   lagRutenett,
   maksSteg,
+  naboarIRetning,
   rekkjevidd,
   trekkFraForskyving,
   utforTrekk,
@@ -109,5 +110,27 @@ describe('alleTrekk', () => {
     // hund: høgre 1. k1: ned 1–3. k2: venstre 1, høgre 1–2, ned 1–2.
     expect(trekk).toHaveLength(1 + 3 + 1 + 2 + 2);
     for (const t of trekk) expect(erGyldigTrekk(brett, brikker, t)).toBe(true);
+  });
+});
+
+describe('naboarIRetning', () => {
+  it('finn brikka som blir støytt borti', () => {
+    expect(naboarIRetning(brett, brikker, 'hund', 'ned')).toEqual(['k2']);
+    expect(naboarIRetning(brett, brikker, 'hund', 'venstre')).toEqual(['k1']);
+    expect(naboarIRetning(brett, brikker, 'hund', 'hogre')).toEqual([]); // ledig rute
+    expect(naboarIRetning(brett, brikker, 'hund', 'opp')).toEqual([]); // kanten
+  });
+  it('reknar frå staden brikka har glidd til', () => {
+    // k1 glir 3 ned og står då mot botnkanten; k2 glir 2 høgre og står mot kanten
+    expect(naboarIRetning(brett, brikker, 'k1', 'ned', 3)).toEqual([]);
+    expect(naboarIRetning(brett, brikker, 'k2', 'opp', 0)).toEqual(['hund']);
+    expect(naboarIRetning(brett, brikker, 'k2', 'venstre', 0)).toEqual([]);
+  });
+  it('gjev kvar brikke berre éin gong', () => {
+    const s: Brikke[] = [
+      { id: 'a', type: 'katt', b: 2, h: 1, x: 0, y: 0 },
+      { id: 'b', type: 'katt', b: 2, h: 1, x: 0, y: 1 },
+    ];
+    expect(naboarIRetning({ b: 2, h: 2 }, s, 'a', 'ned')).toEqual(['b']);
   });
 });

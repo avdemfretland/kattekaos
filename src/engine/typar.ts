@@ -67,3 +67,10 @@ export interface Trekk {
   retning: Retning;
   steg: number;
 }
+
+/** Ein level-pakke, lagra som éi JSON-fil i `levels/`. */
+export interface LevelPakke {
+  id: string;
+  namn: string;
+  level: Level[];
+}
