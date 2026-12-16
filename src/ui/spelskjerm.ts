@@ -23,7 +23,11 @@ export const VEGG = 7 * P;
 export const LUFT = 13 * P;
 
 const SMETT_MS = 140;
-const UT_MS = 900;
+const UT_MS = 1100;
+/** Det glade hoppet før hunden spring */
+const JUBEL_MS = 380;
+/** Kor ofte det kjem ei støvsky bak hunden når han spring */
+const STOV_MS = 110;
 const UHELL_MS = 1600;
 const FRES_MS = 700;
 /** Kor langt forbi hinderet (i ruter) spelaren må dra før det tel som å støyte borti */
@@ -313,13 +317,41 @@ export function visSpel(rot: HTMLElement, level: Level, val: SpelVal): void {
     const g = brikkeEl.get(hund.id)!;
     const { dx, dy } = RETNINGSVEKTOR[UT_RETNING[level.dor.side]];
     const lengd = dx !== 0 ? hund.b : hund.h;
+    const til = { x: hund.x + dx * (lengd + 0.6), y: hund.y + dy * (lengd + 0.6) };
     window.setTimeout(() => {
       if (medLyd) lyd.siger();
-      g.classList.add('ut');
-      g.style.setProperty('--ut-ms', `${ms(UT_MS)}ms`);
-      plasser(g, hund.x + dx * (lengd + 0.6), hund.y + dy * (lengd + 0.6), ms(UT_MS));
-      window.setTimeout(visSigermelding, ms(UT_MS));
+      // Først eit glad hopp på staden …
+      g.dataset.uro = '0';
+      g.classList.add('jubel');
+      window.setTimeout(() => {
+        // … så spring han ut døra, lent i fartsretninga, med støv bak seg
+        g.classList.remove('jubel');
+        g.classList.add('ut');
+        g.style.setProperty('--ut-ms', `${ms(UT_MS)}ms`);
+        g.style.setProperty('--helling', dx > 0 ? '7deg' : dx < 0 ? '-7deg' : '0deg');
+        plasser(g, til.x, til.y, ms(UT_MS));
+        stovsky(hund, til, dx, dy);
+        window.setTimeout(visSigermelding, ms(UT_MS));
+      }, ms(JUBEL_MS));
     }, ms(SMETT_MS));
+  }
+
+  /** Små støvskyer ved føtene, bak hunden, medan han spring frå `hund` til `til`. */
+  function stovsky(hund: Brikke, til: { x: number; y: number }, dx: number, dy: number): void {
+    const tal = Math.floor((UT_MS * 0.75) / STOV_MS);
+    for (let i = 0; i < tal; i++) {
+      window.setTimeout(() => {
+        const t = (i * STOV_MS) / UT_MS;
+        const x = hund.x + (til.x - hund.x) * t;
+        const y = hund.y + (til.y - hund.y) * t;
+        // Ved bakbeina: midt under hunden, flytt litt bakover i forhold til fartsretninga
+        const cx = (x + hund.b / 2 - dx * 0.45 + (i % 2 ? 0.18 : -0.18) * (dy !== 0 ? 1 : 0)) * C;
+        const cy = (y + hund.h - 0.12 - dy * 0.35) * C;
+        const sky = pikselbilete(STOVSKY, { o: '#8f7656', w: '#fbf4e6', m: '#e3d3b4', s: '#c4ab84' }, cx, cy, 'stov');
+        damlag.append(sky);
+        window.setTimeout(() => sky.remove(), ms(500));
+      }, ms(i * STOV_MS));
+    }
   }
 
   function visMelding(...innhald: HTMLElement[]): void {
@@ -471,25 +503,55 @@ const RUND_DAM = [
   '.....yyyyyy.....',
 ];
 
-/** Ein liten gul pikseldam, sentrert vassrett på cx, med overkanten litt over y. */
-function lagDam(cx: number, y: number, rader = DAM): SVGSVGElement {
-  const farge: Record<string, string> = { y: '#f0d84e', l: '#fff6b8' };
+/** Ei lita støvsky når hunden spring. */
+const STOVSKY = [
+  '...oooo.....',
+  '..owwwwo.oo.',
+  '.owwwwwwowwo',
+  'owwmmwwwwwmo',
+  'ommmmmmmmmmo',
+  '.osssssssso.',
+  '..oooooooo..',
+];
+
+/** Eit pikselbilete frå rader og fargar, sentrert på (cx, cy). Éin piksel = P einingar. */
+function pikselbilete(
+  rader: string[],
+  fargar: Record<string, string>,
+  cx: number,
+  cy: number,
+  klasse: string,
+): SVGSVGElement {
   const b = rader[0]!.length;
   const d = svg('svg', {
     x: cx - (b * P) / 2,
-    y: y - 3 * P,
+    y: cy - (rader.length * P) / 2,
     width: b * P,
     height: rader.length * P,
     viewBox: `0 0 ${b} ${rader.length}`,
-    class: 'dam',
+    class: klasse,
+    'shape-rendering': 'crispEdges',
   });
   rader.forEach((rad, ry) => {
-    [...rad].forEach((c, rx) => {
-      const f = farge[c];
-      if (f) d.append(svg('rect', { x: rx, y: ry, width: 1, height: 1, fill: f }));
-    });
+    let rx = 0;
+    while (rx < b) {
+      const f = fargar[rad[rx]!];
+      if (!f) {
+        rx++;
+        continue;
+      }
+      let slutt = rx + 1;
+      while (slutt < b && rad[slutt] === rad[rx]) slutt++;
+      d.append(svg('rect', { x: rx, y: ry, width: slutt - rx, height: 1, fill: f }));
+      rx = slutt;
+    }
   });
   return d;
+}
+
+/** Ein liten gul pikseldam, sentrert vassrett på cx, med overkanten litt over y. */
+function lagDam(cx: number, y: number, rader = DAM): SVGSVGElement {
+  return pikselbilete(rader, { y: '#f0d84e', l: '#fff6b8' }, cx, y - 3 * P + (rader.length * P) / 2, 'dam');
 }
 
 /** Kjøkkengolv med pikselfliser, trevegg rundt og ytterdøra. */

@@ -239,11 +239,53 @@ input[type='text'], select {
 @keyframes kross-h { 0% { transform: translateX(-3px); } 50% { transform: translateX(-4px) translateY(-1px); } }
 @keyframes skjelv { 50% { transform: translateX(1px); } }
 
-/* Siger: hunden hoppar ut av døra og lograr */
-.hund.ut .innhald { animation: hopp calc(var(--ut-ms, 900ms) / 3) steps(3) 3; }
-.hund.ut .hale { transform-origin: 0% 100%; animation: logr 0.25s steps(2) infinite; }
-.hund.ut { opacity: 0; transition: transform var(--ut-ms, 900ms) linear, opacity calc(var(--ut-ms, 900ms) * 0.3) steps(3) calc(var(--ut-ms, 900ms) * 0.7) !important; }
-@keyframes hopp { 50% { transform: translateY(-6%); } }
+/* Siger: hunden jublar på staden, og spring så ut døra */
+.hund.jubel .innhald { animation: jubel calc(380ms * var(--fart, 1)) steps(5) both; }
+@keyframes jubel {
+  0% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(3%) scale(1.08, 0.9); }
+  50% { transform: translateY(-12%) scale(0.95, 1.06); }
+  80% { transform: translateY(-3%) scale(1, 1); }
+  100% { transform: translateY(0) scale(1.04, 0.96); }
+}
+.hund.jubel .hale, .hund.ut .hale { transform-origin: 0% 100%; animation: logr calc(160ms * var(--fart, 1)) steps(2) infinite; }
+.hund.jubel .oyre-v, .hund.ut .oyre-v { transform-origin: 85% 10%; animation: flagr-v calc(200ms * var(--fart, 1)) steps(2) infinite; }
+.hund.jubel .oyre-h, .hund.ut .oyre-h { transform-origin: 15% 10%; animation: flagr-h calc(200ms * var(--fart, 1)) steps(2) infinite; }
+@keyframes flagr-v { 0% { transform: rotate(14deg) translateY(-2px); } 50% { transform: rotate(-4deg); } }
+@keyframes flagr-h { 0% { transform: rotate(-14deg) translateY(-2px); } 50% { transform: rotate(4deg); } }
+.hund.jubel .tunge, .hund.ut .tunge { opacity: 1; }
+.hund.jubel .sveitte, .hund.ut .sveitte, .hund.jubel .bryn, .hund.ut .bryn { opacity: 0; }
+
+/* Springet: beina går vekselvis, kroppen dumpar opp og ned og lener seg framover */
+.hund.ut .innhald {
+  rotate: var(--helling, 0deg);
+  animation: galopp calc(200ms * var(--fart, 1)) steps(2) infinite;
+}
+@keyframes galopp {
+  0% { transform: translateY(0) scale(1.04, 0.96); }
+  50% { transform: translateY(-6%) scale(0.97, 1.04); }
+}
+.hund.ut .bein-v, .hund.ut .bein-h { transform-origin: 50% 0%; }
+.hund.ut .bein-v { animation: steg calc(200ms * var(--fart, 1)) steps(1) infinite; }
+.hund.ut .bein-h { animation: steg calc(200ms * var(--fart, 1)) steps(1) calc(-100ms * var(--fart, 1)) infinite; }
+@keyframes steg {
+  0% { transform: translateY(-5px) scaleY(0.75); }
+  50% { transform: translateY(1px) scaleY(1.05); }
+}
+.hund.ut {
+  opacity: 0;
+  transition: transform var(--ut-ms, 1100ms) linear,
+    opacity calc(var(--ut-ms, 1100ms) * 0.25) steps(3) calc(var(--ut-ms, 1100ms) * 0.75) !important;
+}
+
+/* Støvskyer bak hunden */
+.stov { transform-box: fill-box; transform-origin: center; animation: stov calc(500ms * var(--fart, 1)) steps(4) both; }
+@keyframes stov {
+  0% { transform: scale(0.4); opacity: 0.95; }
+  60% { transform: scale(1.1) translateY(-10%); opacity: 0.8; }
+  100% { transform: scale(1.4) translateY(-25%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .stov { display: none; } }
 
 /* Uhell: hunden blir flau */
 .hund.flau .innhald { animation: none; }
