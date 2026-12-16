@@ -643,6 +643,14 @@ input[type='text']:focus, select:focus { outline: var(--px) dashed var(--aksent)
   animation: bannervipp 2.8s steps(2) infinite;
 }
 @keyframes bannervipp { 50% { transform: rotate(-1deg) scale(1.04); } }
+.fs-kreditt {
+  margin: 0.4rem 0 0;
+  font-family: 'VT323', monospace;
+  font-size: clamp(1.2rem, 3.6vw, 1.7rem);
+  color: #ffe9a8;
+  text-align: center;
+  text-shadow: 2px 2px 0 #1a0f2e;
+}
 
 .fs-botn {
   position: relative;
@@ -651,7 +659,7 @@ input[type='text']:focus, select:focus { outline: var(--px) dashed var(--aksent)
   justify-items: center;
   gap: 1rem;
 }
-.fs-figurar { width: min(98vw, 1100px, calc((100dvh - 21rem) * 3.1)); min-width: min(98vw, 520px); }
+.fs-figurar { width: min(98vw, 1100px, calc((100dvh - 30rem) * 3.1)); min-width: min(98vw, 520px); }
 .fs-scene { display: block; width: 100%; height: auto; overflow: visible; }
 .fs-scene.smal { display: none; }
 @media (max-aspect-ratio: 4/5) {

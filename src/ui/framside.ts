@@ -55,6 +55,7 @@ export function visFramside(rot: HTMLElement, vidare: () => void): void {
   });
 
   const banner = el('p', { class: 'fs-banner' }, 'Få kvelpen ut i tide!');
+  const kreditt = el('p', { class: 'fs-kreditt' }, 'Idé av Saga. Utforma av Saga og pappa.');
 
   // Figurane: dei same SVG-figurane og animasjonane som i spelet. Éi scene for breie
   // og éi for smale skjermar; CSS viser berre den eine.
@@ -88,7 +89,7 @@ export function visFramside(rot: HTMLElement, vidare: () => void): void {
     { class: 'framside' },
     el('div', { class: 'fs-straalar', 'aria-hidden': 'true' }),
     stjerner,
-    el('div', { class: 'fs-topp' }, logo, banner),
+    el('div', { class: 'fs-topp' }, logo, banner, kreditt),
     el('div', { class: 'fs-botn' }, el('div', { class: 'fs-figurar' }, ...scener, golv), start, rulle),
   );
   rot.replaceChildren(side);
