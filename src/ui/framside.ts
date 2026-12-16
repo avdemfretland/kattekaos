@@ -6,7 +6,7 @@ import { figurnamn, lagFigur, type Figurtype } from './figurar';
 const NS = 'http://www.w3.org/2000/svg';
 const TITTEL = 'KATTEKAOS';
 const RULLETEKST =
-  '★ SKYV KATTANE UNNA ★ FÅ HUNDEN UT DØRA ★ FØR DET SKJER EIT UHELL ★ BYGG DINE EIGNE BRETT ★ PASS DEG FOR SKURKEKATTEN ★ ';
+  '★ SKYV KATTANE UNNA ★ FÅ KVELPEN UT DØRA ★ FØR DET SKJER EIT UHELL ★ BYGG DINE EIGNE BRETT ★ PASS DEG FOR SKURKEKATTEN ★ ';
 
 type Plass = { type: Figurtype; x: number; y: number; b: number; h: number };
 
@@ -54,7 +54,7 @@ export function visFramside(rot: HTMLElement, vidare: () => void): void {
     logo.append(b);
   });
 
-  const banner = el('p', { class: 'fs-banner' }, 'Få hunden ut!');
+  const banner = el('p', { class: 'fs-banner' }, 'Få kvelpen ut i tide!');
 
   // Figurane: dei same SVG-figurane og animasjonane som i spelet. Éi scene for breie
   // og éi for smale skjermar; CSS viser berre den eine.

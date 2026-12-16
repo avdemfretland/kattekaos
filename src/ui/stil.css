@@ -125,7 +125,7 @@ input[type='text'], select {
 }
 .profilkort {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 0.3rem; min-height: 9rem; padding: 1rem 0.5rem 2.5rem;
+  gap: 0.3rem; min-height: 9rem; padding: 1rem 0.5rem 0.8rem;
   background: #fff; border: 3px solid var(--vegg); border-radius: 1.2rem;
 }
 .profilkort.sist { border-color: var(--aksent); }
@@ -135,7 +135,7 @@ input[type='text'], select {
   position: absolute; inset: 0; border: none; background: transparent; border-radius: 1rem; min-height: 0;
 }
 .profilkort .vel:hover { background: rgb(217 97 43 / 0.06); }
-.profilkort .endre { position: absolute; bottom: 0.5rem; left: 50%; transform: translateX(-50%); }
+.profilkort .endre { position: relative; z-index: 1; margin-top: 0.4rem; }
 .profilkort.ny { padding-bottom: 1rem; font-size: 1.1em; font-weight: 600; border-style: dashed; cursor: pointer; }
 
 .profilskjema { display: flex; flex-direction: column; gap: 0.6rem; text-align: left; max-width: 26rem; margin: 0 auto; }
